@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}/api/tts"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "text": "Hello, welcome to the Text-to-Speech application.",
+      "language": "en-US",
+      "voice": "{{voiceId}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 201", () => pm.response.to.have.status(201));
+      const body = pm.response.json();
+      pm.test("returns audioUrl", () => pm.expect(body.audioUrl).to.match(/^\/audio\/.+\.mp3$/));
+    language: text/javascript
+order: 4000

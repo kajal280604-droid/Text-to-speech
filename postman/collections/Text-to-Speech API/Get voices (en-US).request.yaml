@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/api/voices?language=en-US"
+method: GET
+queryParams:
+  language: en-US
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 200", () => pm.response.to.have.status(200));
+      const voices = pm.response.json().voices;
+      pm.test("has voices", () => pm.expect(voices.length).to.be.above(0));
+      pm.collectionVariables.set("voiceId", voices[0].id);
+    language: text/javascript
+order: 3000

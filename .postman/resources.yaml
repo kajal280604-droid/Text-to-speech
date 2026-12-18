@@ -1,0 +1,11 @@
+# Use this workspace to collaborate
+workspace:
+  id: a08483e7-5734-4d4f-83c5-1273b94492bf
+
+localResources:
+  collections:
+    - ../postman_collection.json
+
+cloudResources:
+  collections:
+    ../postman/collections/Text-to-Speech API: 0e3f6d0c-468b-4ac6-8c54-2a112b117269
